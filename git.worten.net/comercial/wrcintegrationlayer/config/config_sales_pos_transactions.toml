@@ -1,0 +1,65 @@
+# config ------------------------------------------------------------------------------------------
+[config]
+import-path = ["."]
+
+[local.config]
+import-path = ["../"]
+
+# worker ------------------------------------------------------------------------------------------
+[dev.worker]
+provider = "wrc.sales.pos.transactions.dev"
+endpoints = ["b-1.wosa-dev.okjuy8.c3.kafka.eu-west-3.amazonaws.com:9096",
+			"b-2.wosa-dev.okjuy8.c3.kafka.eu-west-3.amazonaws.com:9096",
+			"b-3.wosa-dev.okjuy8.c3.kafka.eu-west-3.amazonaws.com:9096"]
+topic     = "worten-pos-transactions"
+name      = "wrc-worten-pos-transactions-dev6"
+user      = "wrc"
+password  = "DFsuzi=t-h%%pRZ9"
+
+[pp.worker]
+provider = "wrc.sales.pos.transactions.pp"
+endpoints = ["b-1.wosa-dev.okjuy8.c3.kafka.eu-west-3.amazonaws.com:9096",
+			"b-2.wosa-dev.okjuy8.c3.kafka.eu-west-3.amazonaws.com:9096",
+			"b-3.wosa-dev.okjuy8.c3.kafka.eu-west-3.amazonaws.com:9096"]
+topic     = "worten-pos-transactions"
+name      = "wrc-worten-pos-transactions-pp2"
+user      = "wrc"
+password  = "DFsuzi=t-h%%pRZ9"
+
+[prd.worker]
+provider = "wrc.sales.pos.transactions.prd"
+endpoints = ["b-1.wosa-prd.fdlrw4.c4.kafka.eu-west-3.amazonaws.com:9096",
+			"b-2.wosa-prd.fdlrw4.c4.kafka.eu-west-3.amazonaws.com:9096",
+			"b-3.wosa-dprd.fdlrw4.c4.kafka.eu-west-3.amazonaws.com:9096"]
+topic     = "worten-pos-transactions"
+name      = "wrc-worten-pos-transactions"
+user      = "wrc"
+password  = "&s3Gt_5[*rTvkT}P"
+
+# BD Oracle ------------------------------------------------------------------------------------------
+[dev.oracle]
+name           = "wrc.dev"
+userOracle     = "Exporterwrcpp"
+passwordOracle = "Exporterwrcpp"
+addrOracle     = "10.137.89.9" 
+#addrOracle     = "ptmtswrcdbtst01.mch.moc.sgps" 
+portOracle     = 1521
+databaseOracle = "WRCPPPDB"
+
+[pp.oracle]
+name           = "wrc.pp"
+userOracle     = "WOSA"
+passwordOracle = "WOSA1716PP"
+addrOracle     = "10.137.89.9" 
+#addrOracle     = "ptmtswrcdbtst01.mch.moc.sgps"
+portOracle     = 1521
+databaseOracle = "WRCPPPDB" 
+
+[prd.oracle]
+name           = "wrc.prd"
+userOracle     = "WOSA"
+passwordOracle = "WOSA1716PRD3"
+addrOracle     = "10.137.73.19"
+#addrOracle     = "ptmtswrcdbprd01.mch.moc.sgps"
+portOracle     = 1521
+databaseOracle = "WRCPRDPDB"

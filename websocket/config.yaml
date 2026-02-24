@@ -1,0 +1,4 @@
+server:
+    address: :8080
+client:
+    addres: ws://localhost:8080/ws

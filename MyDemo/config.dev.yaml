@@ -1,0 +1,17 @@
+# config.yaml
+SITE:
+  TITLE: Test Site
+
+DB:
+  HOST: "localhost"
+  PORT: "27017"
+  USERNAME: "admin"
+  PASWORD: "password"
+  NAME: "testdb"
+
+MSSQL_DB:
+  PASSWORD: "azureuserdb9."
+  CONNECTIONSTRING: "Server=tcp:azuredbservermiguelanselmo.database.windows.net,1433;Initial Catalog=AzureDatabaseSQL;Persist Security Info=False;User ID=azuredbuser;Password=azureuserdb9.;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;"
+
+
+  

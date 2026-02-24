@@ -1,0 +1,35 @@
+version: '3.8'
+name: 'Examples'
+networks:
+  internal:
+    driver: bridge
+
+services:
+  kafka:
+    networks:
+        - internal
+    image: krisgeus/docker-kafka
+    ports:
+      - "9092:9092"
+    expose:
+     - "9093"
+    environment:
+      ADVERTISED_LISTENERS: INSIDE://kafka:9093,OUTSIDE://localhost:9092
+      LISTENERS: INSIDE://0.0.0.0:9093,OUTSIDE://0.0.0.0:9092
+      SECURITY_PROTOCOL_MAP: INSIDE:PLAINTEXT,OUTSIDE:PLAINTEXT
+      INTER_BROKER: INSIDE
+      KAFKA_PROCESS_ROLES: broker,controller
+
+  database:
+    container_name: "postgres_examples"
+    platform: linux/x86_64/v8
+    image: 'postgres:latest'
+    networks: 
+      - internal
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: examples
+

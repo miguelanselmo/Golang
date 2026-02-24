@@ -1,0 +1,89 @@
+image: registry.worten.net/docker/base-builder
+
+###########################################################
+# Configuration
+
+variables:
+  BUILD_IMAGE:    "$CI_REGISTRY_IMAGE:$CI_PIPELINE_ID"
+  RELEASE_IMAGE:  "$CI_REGISTRY_IMAGE:latest"
+  BUILD_FOLDER: "./build"
+  APP_NAME: "application"
+
+before_script:
+  - ci-bootstrap
+
+stages:
+  - setup
+  - docker
+  - extra
+  - deploy
+  - cleanup
+
+
+##########################################################
+# base stages
+.golang:
+  stage: setup
+  image: registry.worten.net/docker/go-builder:1.17-alpine
+  before_script:
+    - echo -e "machine git.worten.net\nlogin gitlab-ci-token\npassword ${CI_JOB_TOKEN}" > ~/.netrc
+    - git config --global url."ssh://git@git.worten.net/".insteadOf "https://git.worten.net/" 
+    - rm -f ~/.gitconfig
+    - GOPRIVATE="g*.worten.net" go mod vendor
+    - rm -fr $BUILD_FOLDER && mkdir -p $BUILD_FOLDER
+
+##########################################################
+# Build time
+
+build:golang_app:
+  extends: .golang
+  script:
+    - make build_pipeline
+  artifacts:
+    name: "$APP_NAME-$CI_COMMIT_TAG"
+    paths:
+      - $BUILD_FOLDER/*    
+
+
+build:docker_image:
+  stage: docker
+  script:
+    - docker-prime-cache $BUILD_IMAGE $RELEASE_IMAGE
+    - docker-pull-build -t $BUILD_IMAGE --file Dockerfile .
+    - docker-push-retry $BUILD_IMAGE
+  dependencies:
+    - build:golang_app
+
+ # Deploy phase
+.deploy:
+  stage: deploy
+  variables:
+    DEPLOY_ENV: "dev"
+  script:
+    - cmd-retry "502 Bad Gateway" docker pull "$BUILD_IMAGE"
+    - vlad deploy --environment $DEPLOY_ENV
+  dependencies:
+    - build:docker_image
+  when: manual
+
+deploy:dev:
+  extends: .deploy 
+  only:
+    - develop
+
+
+deploy:prd:
+  variables:
+    DEPLOY_ENV: "prd"
+  extends: .deploy
+  only:
+    - main
+# ###########################################################
+# # Cleanup phase: we are done!
+
+final_cleanup:
+  stage: cleanup
+  when: always
+  script:
+    - docker rmi $BUILD_IMAGE || true
+

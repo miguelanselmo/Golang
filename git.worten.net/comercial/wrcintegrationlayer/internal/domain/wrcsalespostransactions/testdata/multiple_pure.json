@@ -1,0 +1,45 @@
+{
+    "entity": "",
+    "version": "v1",
+    "timestamp": 1111111111,
+    "payload": {
+        "purchaseStore": "2",
+        "invoiceNo": "555 ZZZ",
+        "products": [
+            {
+                "skuProduct": "212121",
+                "quantity": "20.00",
+                "skuValueWithDiscount": "10.00",
+                "skuValue": "10.00",
+                "itemNetTotalPrice": "200.00",
+                "itemTaxPercent": "23.00"
+            },
+            {
+                "skuProduct": "11111",
+                "quantity": "20.00",
+                "skuValueWithDiscount": "10.00",
+                "skuValue": "10.00",
+                "itemNetTotalPrice": "200.00",
+                "itemTaxPercent": "23.00"
+            },
+            {
+                "skuProduct": "212121",
+                "quantity": "20.00",
+                "skuValueWithDiscount": "10.00",
+                "skuValue": "10.00",
+                "itemNetTotalPrice": "200.00",
+                "itemTaxPercent": "23.00"
+            },
+            {
+                "skuProduct": "212121",
+                "quantity": "20.00",
+                "skuValueWithDiscount": "10.00",
+                "skuValue": "10.00",
+                "itemNetTotalPrice": "200.00",
+                "itemTaxPercent": "23.00"
+            }
+        ],
+        "purchaseTime": "2019-01-07T18:08:33.000Z",
+        "transactionType": "1"
+    }
+}

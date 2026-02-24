@@ -1,0 +1,40 @@
+{
+    "cluster": "components",
+    "containerDefinitions": [
+        {
+            "name": "worker-o3",
+            "essential": true,
+            "entryPoint": [
+                "/app/wrcsalesordero3"
+            ],
+            "cpu": 256,
+            "memory": 128,
+            "environment": [
+                {
+                    "name": "ENV",
+                    "value": "dev"
+                },
+                {
+                    "name": "COMPONENT",
+                    "value": "worker-o3"
+                },
+                {
+                    "name": "WRT_METRICS_CORRELATION_ID",
+                    "value": "aws-dev"
+                },
+                {
+                    "name": "WRT_SYSTEM",
+                    "value": "wrcintlayer"
+                },
+                { 
+                    "name": "WRT_METRICS_GRAFANA_URL", 
+                    "value": "https://sauron-grafana.tst.worten.net"
+                },
+                { 
+                    "name": "WRT_METRICS_PUSHGW_URL", 
+                    "value": "https://metrics-pushgateway-default.dev.worten.net"
+                }
+            ]            
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "system": "wrcintlayer",               
+    "consumes": [
+        {
+            "name": "worten-pos-transactions"
+        },
+        {
+            "name": "worten-orders"
+        }
+    ]
+}
